@@ -1,5 +1,13 @@
+// app/layout.js
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Red_Rose } from "next/font/google"; // Import Red Rose
+
+const redRose = Red_Rose({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"], // choose the weights you need
+  variable: "--font-red-rose",           // optional for CSS/Tailwind usage
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +28,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${redRose.variable} antialiased`}
       >
         {children}
       </body>
